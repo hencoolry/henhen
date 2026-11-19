@@ -8,6 +8,14 @@
         "awwwards-mcp"
       ],
       "env": {}
+    },
+    "craft-anything": {
+      "type": "stdio",
+      "command": "craft-anything-cli",
+      "args": [
+        "mcp"
+      ],
+      "env": {}
     }
   }
 }

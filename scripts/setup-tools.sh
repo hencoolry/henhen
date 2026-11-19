@@ -19,6 +19,28 @@ echo "== whisper (faster-whisper)"
 python3 -m pip install -q -U faster-whisper
 python3 -c 'import faster_whisper; print("faster-whisper", faster_whisper.__version__)'
 
+echo "== craft-anything-cli"
+CRAFT_VERSION=${CRAFT_VERSION:-0.6.1}
+if have craft-anything-cli; then craft-anything-cli --version
+elif [ "$(uname -s)" = Linux ]; then
+  arch=$(uname -m); case $arch in x86_64|aarch64) ;; *) echo "no Linux build for $arch; see https://github.com/storytold/craft-anything#downloads"; arch=; esac
+  if [ -n "$arch" ]; then
+    tmp=$(mktemp -d); base="https://github.com/storytold/craft-anything/releases/download/v$CRAFT_VERSION"
+    tarball="craft-anything-$CRAFT_VERSION-linux-$arch.tar.gz"
+    curl -fsSL -o "$tmp/$tarball" "$base/$tarball"
+    curl -fsSL -o "$tmp/SHA256SUMS.txt" "$base/SHA256SUMS.txt"
+    (cd "$tmp" && grep " $tarball\$" SHA256SUMS.txt | sha256sum -c -)
+    tar xzf "$tmp/$tarball" -C "$tmp"
+    mkdir -p "$HOME/.local/bin"
+    install -m 0755 "$tmp/craft-anything-$CRAFT_VERSION-linux-$arch/bin/craft-anything-cli" "$HOME/.local/bin/craft-anything-cli"
+    rm -rf "$tmp"
+    "$HOME/.local/bin/craft-anything-cli" --version
+    case ":$PATH:" in *":$HOME/.local/bin:"*) ;; *) echo "add ~/.local/bin to your PATH so .mcp.json can find craft-anything-cli";; esac
+  fi
+else
+  echo "install Craft Anything from https://github.com/storytold/craft-anything/releases/latest (macOS: the .dmg includes the CLI)"
+fi
+
 echo "== node"
 if have node; then node --version; else echo "install Node 20+ for Remotion and HyperFrames: https://nodejs.org"; fi
 

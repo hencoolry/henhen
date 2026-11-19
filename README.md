@@ -37,13 +37,22 @@ It offers site search, design briefs, live-site capture, motion and scroll analy
 claude mcp add --scope project awwwards -- npx -y awwwards-mcp
 ```
 
+## Craft Anything
+
+[Craft Anything](https://github.com/storytold/craft-anything) studies a website, app or game with real inspection tools, then has a coding agent build your own version and checks it against the original. It is registered in `.mcp.json` as the `craft-anything` server, and its skill is `/craft-anything`.
+
+- **Needs the CLI on your PATH.** `./scripts/setup-tools.sh` downloads it on Linux and checks its checksum. On macOS, install the app from the releases page, which includes the CLI.
+- **Clean room by default.** It only uses what a visitor can see: screenshots, visible text, layout. Deep mode reads code and page source, for private use, and is turned on in its Settings or with `--deep`.
+- **30 tools load at first.** Its other toolsets, 320 tools in all, are turned on as needed.
+- **Check an install** with `craft-anything-cli doctor`.
+
 ## Setup
 
 ```bash
 ./scripts/setup-tools.sh
 ```
 
-Installs ffmpeg, yt-dlp and faster-whisper if missing. Remotion and HyperFrames install themselves per project through `npx` when their skills run.
+Installs ffmpeg, yt-dlp, faster-whisper and craft-anything-cli if missing. Remotion and HyperFrames install themselves per project through `npx` when their skills run.
 
 ## Keeping the vendored skills current
 
