@@ -37,6 +37,14 @@ It offers site search, design briefs, live-site capture, motion and scroll analy
 claude mcp add --scope project awwwards -- npx -y awwwards-mcp
 ```
 
+## Physics
+
+| Tool | Role | Skills |
+|---|---|---|
+| [ammo.js](https://github.com/kripken/ammo.js) | 3D physics for web apps and games: rigid bodies, collisions, raycasts, joints, cloth and rope, terrain, vehicles, character controllers | `/ammo-js` |
+
+ammo.js ships no skill of its own, so `/ammo-js` is written and maintained in this repo. It bundles the official prebuilt builds in `.claude/skills/ammo-js/vendor/` because the npm package is years out of date, and every API it uses is checked against the library. Run `node .claude/skills/ammo-js/scripts/smoke-test.cjs` to confirm a build works.
+
 ## Craft Anything
 
 [Craft Anything](https://github.com/storytold/craft-anything) studies a website, app or game with real inspection tools, then has a coding agent build your own version and checks it against the original. It is registered in `.mcp.json` as the `craft-anything` server, and its skill is `/craft-anything`.
