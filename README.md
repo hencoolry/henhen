@@ -37,4 +37,4 @@ monid setup --client claude-code
 monid keys add -k <key> -l main   # key from https://app.monid.ai/access/api-keys
 ```
 
-In a Claude Code cloud session, save the key as a network secret for `api.monid.ai` instead of running `monid keys add`. Runs cost money from the Monid wallet.
+In a Claude Code cloud session, save the key as a network secret for `api.monid.ai`, then give the CLI a placeholder (`monid keys add -k monid_live_proxyinjected -l proxy`); the proxy swaps in the real key. The CLI uses Node's built-in fetch, which ignores the proxy unless you run it with `NODE_USE_ENV_PROXY=1`. Runs cost money from the Monid wallet.
